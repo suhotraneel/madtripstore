@@ -319,14 +319,18 @@
   .footer-madtrip__bottom-stroke {
     width: 100%;
     line-height: 0;
-    display: block;
+    display: flex;
+    justify-content: center;
     position: relative;
     z-index: 1;
     overflow: hidden;
   }
 
   .footer-madtrip__bottom-stroke svg {
-    width: 100%;
+    width: 1300px;
+    min-width: 1300px;
+    max-width: none;
+    flex-shrink: 0;
     height: auto;
     display: block;
   }
