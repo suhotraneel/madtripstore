@@ -6,3 +6,18 @@
   margin: 0 0 3rem;
   text-align: center;
 }
+
+/* Keep shared component typography in mobile mode on PDP related products until 768px */
+@media screen and (min-width: 750px) and (max-width: 767px) {
+  .related-products {
+    font-size: 1.5rem;
+  }
+
+  .related-products .price {
+    font-size: 1.2rem;
+  }
+
+  .related-products .card__heading {
+    font-size: 16px;
+  }
+}

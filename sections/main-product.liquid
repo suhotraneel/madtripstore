@@ -51,7 +51,7 @@
       text-decoration: underline;
     }
 
-    @media screen and (min-width: 750px) {
+    @media screen and (min-width: 768px) {
       .product__category-label {
         font-size: 16px !important;
       }
@@ -62,7 +62,7 @@
       padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
     }
 
-    @media screen and (min-width: 750px) {
+    @media screen and (min-width: 768px) {
       .section-{{ section.id }}-padding {
         padding-top: {{ section.settings.padding_top }}px;
         padding-bottom: {{ section.settings.padding_bottom }}px;
@@ -119,7 +119,7 @@
         -webkit-mask-repeat: no-repeat;
       }
 
-      @media screen and (min-width: 750px) {
+      @media screen and (min-width: 768px) {
         .thumbnail[aria-current="true"] img {
           mask-size: calc(100% - 4px) calc(100% - 4px);
           -webkit-mask-size: calc(100% - 4px) calc(100% - 4px);
@@ -130,7 +130,7 @@
       }
     {%- endif -%}
 
-    @media screen and (min-width: 750px) {
+    @media screen and (min-width: 768px) {
       .thumbnail-list {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
@@ -727,7 +727,7 @@
       const thumbnailLists = document.querySelectorAll('#MainProduct-{{ section.id }} .thumbnail-list.slider--mobile');
       thumbnailLists.forEach(list => {
         const updateMask = () => {
-          if (window.innerWidth >= 750) {
+          if (window.innerWidth >= 768) {
             list.style.removeProperty('mask-image');
             list.style.removeProperty('-webkit-mask-image');
             return;
