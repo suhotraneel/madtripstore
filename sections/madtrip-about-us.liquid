@@ -115,6 +115,8 @@
 #mt-about-{{ sid }} .p-u1{max-width:518px;margin-bottom:-17px;position:relative;flex-shrink:0;width:100%;}
 #mt-about-{{ sid }} .p-u2{position:relative;flex-shrink:0;width:100%;}
 #mt-about-{{ sid }} .mt-poly-svg-mob{display:none}
+#mt-about-{{ sid }} .button-component--primary{color:#111111}
+#mt-about-{{ sid }} .button-component--primary .button-component__body{background:#ffde17}
 @media (max-width:767px){
 #mt-about-{{ sid }} .mt-poly-svg-desk{display:none}
 #mt-about-{{ sid }} .mt-poly-svg-mob{display:block}
@@ -183,6 +185,8 @@
 #mt-about-{{ sid }} .mt-poly-06{inset:auto;left:0;top:0;width:437px;height:289px;aspect-ratio:auto}
 #mt-about-{{ sid }} .mt-poly-06-inner{inset:2.54% 0 0 0}
 #mt-about-{{ sid }} .mt-col-gap{display:none}
+#mt-about-{{ sid }} .button-component--mobile-large{--button-left-clip-width:2.455rem}
+#mt-about-{{ sid }} .button-component--mobile-large .button-component__body{padding:1.4rem calc(5.6rem + var(--button-left-clip-width));font-size:2.2rem;line-height:3rem}
 }</style>
 <main id="mt-about-{{ sid }}" class="viewport-stage" aria-label="The Madtrip Story">
 {%- if section.settings.bg_svg != blank -%}<template id="mt-bg-tpl-{{ sid }}">{{ section.settings.bg_svg }}</template>{%- endif -%}
@@ -252,7 +256,7 @@
         if(nw>0&&nh>0){vb="0 0 "+nw+" "+nh;svgClone.setAttribute("viewBox",vb);}
       }
       if(vb){
-        var parts=vb.trim().split(/[s,]+/);
+        var parts=vb.trim().split(/[\s,]+/);
         if(parts.length===4){
           if(!rw||/%/.test(rw))svgClone.setAttribute("width",parts[2]);
           if(!rh||/%/.test(rh))svgClone.setAttribute("height",parts[3]);
@@ -264,10 +268,7 @@
   }
   var timers=[];
   var mobileMq=window.matchMedia?window.matchMedia("(max-width: 767px)"):null;
-  function updateLayout(){
-    if(!root||!canvas)return;
-    var vw=root.clientWidth||document.documentElement.clientWidth;
-    var isMobile=mobileMq?mobileMq.matches:vw<=767;
+  function applyScale(isMobile,vw){
     if(isMobile){
       var mWidth=Math.max(vw-48,0);
       var mScale=mWidth/437;
@@ -284,8 +285,26 @@
     canvas.style.top="32px";
     canvas.style.transform="scale("+scale+")";
   }
+  function updateLayout(){
+    if(!root||!canvas)return;
+    var vw=root.clientWidth||document.documentElement.clientWidth;
+    var isMobile=mobileMq?mobileMq.matches:vw<=767;
+    applyScale(isMobile,vw);
+    var vwAfter=root.clientWidth||document.documentElement.clientWidth;
+    if(vwAfter&&vwAfter!==vw){
+      isMobile=mobileMq?mobileMq.matches:vwAfter<=767;
+      applyScale(isMobile,vwAfter);
+    }
+  }
   updateLayout();
+  if(window.requestAnimationFrame)window.requestAnimationFrame(updateLayout);
   window.addEventListener("resize",updateLayout);
+  window.addEventListener("orientationchange",updateLayout);
+  window.addEventListener("load",updateLayout);
+  if(mobileMq){
+    if(mobileMq.addEventListener)mobileMq.addEventListener("change",updateLayout);
+    else if(mobileMq.addListener)mobileMq.addListener(updateLayout);
+  }
   var ro=null;
   if(typeof ResizeObserver!=="undefined"){ro=new ResizeObserver(updateLayout);ro.observe(root);}
   var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -333,6 +352,12 @@
     if(evt&&evt.detail&&evt.detail.sectionId===sectionId){
       timers.forEach(function(stop){stop();});
       window.removeEventListener("resize",updateLayout);
+      window.removeEventListener("orientationchange",updateLayout);
+      window.removeEventListener("load",updateLayout);
+      if(mobileMq){
+        if(mobileMq.removeEventListener)mobileMq.removeEventListener("change",updateLayout);
+        else if(mobileMq.removeListener)mobileMq.removeListener(updateLayout);
+      }
       if(ro)ro.disconnect();
     }
   });
