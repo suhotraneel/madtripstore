@@ -23,11 +23,13 @@
     transform-origin: center;
     transition: transform 0.2s ease;
     will-change: transform;
-    --button-left-clip-width: 3.022rem;
-    --button-mask-left-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='72' viewBox='0 0 34 72' fill='none'%3E%3Cpath fill='white' d='M33.5 0.000476982C26.6794 -0.0384721 19.4541 2.30629 12.5378 7.64229C-11.4191 29.4424 0.81115 71.4935 33.5 72V0.000476982Z'/%3E%3C/svg%3E");
-    --button-mask-right-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='72' viewBox='0 0 34 72' fill='none'%3E%3Cpath fill='white' d='M0 0.000476982C6.82065 -0.0384721 14.0459 2.30629 20.9622 7.64229C44.9191 29.4424 32.6889 71.4935 0 72V0.000476982Z'/%3E%3C/svg%3E");
-    --button-mask-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='72' viewBox='0 0 34 72' fill='none'%3E%3Cpath fill='white' fill-rule='evenodd' clip-rule='evenodd' d='M33.5 0.000476982C26.6794 -0.0384721 19.4541 2.30629 12.5378 7.64229C-11.4191 29.4424 0.81115 71.4935 33.5 72V0.000476982ZM17.2207 50.2808C18.1455 46.1579 20.9193 46.2526 22.0752 46.6621C24.8478 47.8983 24.3869 50.3932 24.1548 51.7097C24.1541 52.7682 21.551 54.8434 19.7072 54.298L19.5317 54.2375C18.2551 54.2375 16.9897 52.7532 17.2207 50.2808ZM11.372 38.6608C11.7419 37.0122 12.8509 37.0496 13.3134 37.2133C14.4222 37.7078 14.2387 38.7055 14.1458 39.2322C14.1449 39.642 13.1698 40.4322 12.4388 40.2851L12.2966 40.2431C11.7861 40.2431 11.2799 39.6494 11.372 38.6608ZM18.009 18.2856C24.6489 18.2238 24.2887 28.9209 17.8727 30.0794C10.0449 31.4907 10.2658 18.7687 17.6521 18.2983L18.009 18.2856ZM23.4371 11.4818C25.8942 11.3752 26.2046 15.4591 23.6332 15.7148L23.3753 15.7275C20.7205 15.7206 20.9876 11.5923 23.4371 11.4818Z'/%3E%3C/svg%3E");
-    --button-mask-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='72' viewBox='0 0 34 72' fill='none'%3E%3Cpath fill='white' fill-rule='evenodd' clip-rule='evenodd' d='M0 0.000476982C6.82065 -0.0384721 14.0459 2.30629 20.9622 7.64229C44.9191 29.4424 32.6889 71.4935 0 72V0.000476982ZM16.2793 50.2808C15.3545 46.1579 12.5807 46.2526 11.4248 46.6621C8.65224 47.8983 9.11309 50.3932 9.34519 51.7097C9.34592 52.7682 11.949 54.8434 13.7928 54.298L13.9683 54.2375C15.2449 54.2375 16.5103 52.7532 16.2793 50.2808ZM22.128 38.6608C21.7581 37.0122 20.6491 37.0496 20.1866 37.2133C19.0778 37.7078 19.2613 38.7055 19.3542 39.2322C19.3551 39.642 20.3302 40.4322 21.0612 40.2851L21.2034 40.2431C21.7139 40.2431 22.2201 39.6494 22.128 38.6608ZM15.491 18.2856C8.8511 18.2238 9.21131 28.9209 15.6273 30.0794C23.4551 31.4907 23.2342 18.7687 15.8479 18.2983L15.491 18.2856ZM10.0629 11.4818C7.60581 11.3752 7.29542 15.4591 9.86682 15.7148L10.1247 15.7275C12.7795 15.7206 12.5124 11.5923 10.0629 11.4818Z'/%3E%3C/svg%3E");
+    --button-cap-width: 3.022rem;
+    --button-mask-overlap: 0.8rem;
+    --button-left-clip-width: calc(var(--button-cap-width) + var(--button-mask-overlap));
+    --button-mask-left-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72' viewBox='0 0 42 72' fill='none'%3E%3Cpath fill='white' d='M41.4998 72.0005H33.4998C0.810944 71.494 -11.419 29.4432 12.5379 7.64305C19.4542 2.30708 26.6792 -0.0384716 33.4998 0.000476808H41.4998V72.0005Z'/%3E%3C/svg%3E");
+    --button-mask-right-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72' viewBox='0 0 42 72' fill='none'%3E%3Cpath fill='white' d='M8 0.000476808C14.8206 -0.0384716 22.0456 2.30708 28.9619 7.64305C52.9188 29.4432 40.6889 71.494 8 72.0005H0V0.000476808H8Z'/%3E%3C/svg%3E");
+    --button-mask-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72' viewBox='0 0 42 72' fill='none'%3E%3Cpath fill='white' fill-rule='evenodd' clip-rule='evenodd' d='M41.4998 72.0005H33.4998C0.810944 71.494 -11.419 29.4432 12.5379 7.64305C19.4542 2.30708 26.6792 -0.0384716 33.4998 0.000476808H41.4998V72.0005ZM22.075 46.6626C20.9192 46.2531 18.1453 46.1589 17.2205 50.2817C16.9898 52.7536 18.2547 54.2374 19.531 54.2378L19.7068 54.2983C21.5504 54.8437 24.154 52.769 24.1551 51.7104C24.3872 50.3939 24.8475 47.8988 22.075 46.6626ZM13.3133 37.2134C12.8508 37.0497 11.7418 37.013 11.3719 38.6616C11.2799 39.65 11.7862 40.2436 12.2967 40.2436L12.4383 40.2856C13.1692 40.4327 14.144 39.6428 14.1453 39.2329C14.2381 38.7062 14.4221 37.7078 13.3133 37.2134ZM17.6521 18.2983C10.2659 18.7688 10.045 31.4909 17.8728 30.0796C24.2885 28.9208 24.6483 18.2239 18.0086 18.2856L17.6521 18.2983ZM23.4373 11.4819C20.9879 11.5925 20.7203 15.7208 23.3748 15.728L23.6326 15.7153C26.2039 15.4596 25.894 11.3759 23.4373 11.4819Z'/%3E%3C/svg%3E");
+    --button-mask-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72' viewBox='0 0 42 72' fill='none'%3E%3Cpath fill='white' fill-rule='evenodd' clip-rule='evenodd' d='M8 0.000476808C14.8206 -0.0384716 22.0456 2.30708 28.9619 7.64305C52.9188 29.4432 40.6889 71.494 8 72.0005H0V0.000476808H8ZM24.2793 50.2817C23.3545 46.1589 20.5806 46.2531 19.4248 46.6626C16.6523 47.8988 17.1126 50.3939 17.3447 51.7104C17.3458 52.769 19.9494 54.8437 21.793 54.2983L21.9688 54.2378C23.2451 54.2374 24.51 52.7536 24.2793 50.2817ZM30.1279 38.6616C29.758 37.013 28.649 37.0497 28.1865 37.2134C27.0777 37.7078 27.2616 38.7062 27.3545 39.2329C27.3558 39.6428 28.3306 40.4327 29.0615 40.2856L29.2031 40.2436C29.7136 40.2436 30.2199 39.65 30.1279 38.6616ZM23.4912 18.2856C16.8514 18.2239 17.2113 28.9208 23.627 30.0796C31.4548 31.4909 31.2339 18.7688 23.8477 18.2983L23.4912 18.2856ZM18.0625 11.4819C15.6058 11.3759 15.2959 15.4596 17.8672 15.7153L18.125 15.728C20.7795 15.7208 20.5119 11.5925 18.0625 11.4819Z'/%3E%3C/svg%3E");
   }
 
   button.button-component {
@@ -79,8 +81,8 @@
     position: relative;
     z-index: 1;
     border-radius: 0;
-    padding-left: calc(3rem + var(--button-left-clip-width));
-    padding-right: calc(3rem + var(--button-left-clip-width));
+    padding-left: calc(3rem + var(--button-cap-width));
+    padding-right: calc(3rem + var(--button-cap-width));
     -webkit-mask-image:
       var(--button-mask-left),
       var(--button-mask-right),
@@ -89,7 +91,7 @@
     -webkit-mask-size:
       var(--button-left-clip-width) 100%,
       var(--button-left-clip-width) 100%,
-      calc(100% - (var(--button-left-clip-width) * 2) + 0.4rem) 100%;
+      calc(100% - (var(--button-left-clip-width) * 2) + (var(--button-mask-overlap) * 2)) 100%;
     -webkit-mask-position:
       left center,
       right center,
@@ -102,7 +104,7 @@
     mask-size:
       var(--button-left-clip-width) 100%,
       var(--button-left-clip-width) 100%,
-      calc(100% - (var(--button-left-clip-width) * 2) + 0.4rem) 100%;
+      calc(100% - (var(--button-left-clip-width) * 2) + (var(--button-mask-overlap) * 2)) 100%;
     mask-position:
       left center,
       right center,
@@ -110,27 +112,27 @@
   }
 
   .button-component--large .button-component__body {
-    padding: 1.4rem calc(5.6rem + var(--button-left-clip-width));
+    padding: 1.4rem calc(5.6rem + var(--button-cap-width));
     font-size: 2.4rem;
     line-height: 3.2rem;
   }
 
   .button-component--medium {
-    --button-left-clip-width: 2.737rem;
+    --button-cap-width: 2.737rem;
   }
 
   .button-component--medium .button-component__body {
-    padding: 1.2rem calc(4.8rem + var(--button-left-clip-width));
+    padding: 1.2rem calc(4.8rem + var(--button-cap-width));
     font-size: 2.0rem;
     line-height: 2.8rem;
   }
 
   .button-component--small {
-    --button-left-clip-width: 2.455rem;
+    --button-cap-width: 2.455rem;
   }
 
   .button-component--small .button-component__body {
-    padding: 1.0rem calc(4.0rem + var(--button-left-clip-width));
+    padding: 1.0rem calc(4.0rem + var(--button-cap-width));
     font-size: 1.6rem;
     line-height: 2.4rem;
   }
@@ -177,7 +179,7 @@
     -webkit-mask-size:
       var(--button-left-clip-width) 100%,
       var(--button-left-clip-width) 100%,
-      calc(100% - (var(--button-left-clip-width) * 2) + 0.4rem) 100%;
+      calc(100% - (var(--button-left-clip-width) * 2) + (var(--button-mask-overlap) * 2)) 100%;
     -webkit-mask-position:
       left center,
       right center,
@@ -190,7 +192,7 @@
     mask-size:
       var(--button-left-clip-width) 100%,
       var(--button-left-clip-width) 100%,
-      calc(100% - (var(--button-left-clip-width) * 2) + 0.4rem) 100%;
+      calc(100% - (var(--button-left-clip-width) * 2) + (var(--button-mask-overlap) * 2)) 100%;
     mask-position:
       left center,
       right center,
@@ -225,33 +227,33 @@
     width: 100%;
   }
 
-  @media screen and (max-width: 749px) {
+  @media screen and (max-width: 767px) {
     .button-component--mobile-large {
-      --button-left-clip-width: 2.455rem;
+      --button-cap-width: 2.455rem;
     }
 
     .button-component--mobile-large .button-component__body {
-      padding: 1.4rem calc(5.6rem + var(--button-left-clip-width));
+      padding: 1.4rem calc(5.6rem + var(--button-cap-width));
       font-size: 2.2rem;
       line-height: 3.0rem;
     }
 
     .button-component--mobile-medium {
-      --button-left-clip-width: 2.455rem;
+      --button-cap-width: 2.455rem;
     }
 
     .button-component--mobile-medium .button-component__body {
-      padding: 1.2rem calc(4.8rem + var(--button-left-clip-width));
+      padding: 1.2rem calc(4.8rem + var(--button-cap-width));
       font-size: 1.8rem;
       line-height: 2.6rem;
     }
 
     .button-component--mobile-small {
-      --button-left-clip-width: 2.455rem;
+      --button-cap-width: 2.455rem;
     }
 
     .button-component--mobile-small .button-component__body {
-      padding: 1.0rem calc(4.0rem + var(--button-left-clip-width));
+      padding: 1.0rem calc(4.0rem + var(--button-cap-width));
       font-size: 1.4rem;
       line-height: 2.2rem;
     }

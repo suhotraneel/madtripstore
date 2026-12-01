@@ -1613,7 +1613,7 @@ a.product__text {
   }
 }
 
-/* Keep shared component typography & button sizing in mobile mode on PDP until 768px */
+/* Keep shared component typography in mobile mode on PDP until 768px */
 @media screen and (min-width: 750px) and (max-width: 767px) {
   product-info {
     font-size: 1.5rem;
@@ -1629,35 +1629,5 @@ a.product__text {
 
   .product .card__heading {
     font-size: 16px;
-  }
-
-  :is(.product, .mobile-sticky-button-container) .button-component--mobile-large {
-    --button-left-clip-width: 2.455rem;
-  }
-
-  :is(.product, .mobile-sticky-button-container) .button-component--mobile-large .button-component__body {
-    padding: 1.4rem calc(5.6rem + var(--button-left-clip-width));
-    font-size: 2.2rem;
-    line-height: 3.0rem;
-  }
-
-  :is(.product, .mobile-sticky-button-container) .button-component--mobile-medium {
-    --button-left-clip-width: 2.455rem;
-  }
-
-  :is(.product, .mobile-sticky-button-container) .button-component--mobile-medium .button-component__body {
-    padding: 1.2rem calc(4.8rem + var(--button-left-clip-width));
-    font-size: 1.8rem;
-    line-height: 2.6rem;
-  }
-
-  :is(.product, .mobile-sticky-button-container) .button-component--mobile-small {
-    --button-left-clip-width: 2.455rem;
-  }
-
-  :is(.product, .mobile-sticky-button-container) .button-component--mobile-small .button-component__body {
-    padding: 1.0rem calc(4.0rem + var(--button-left-clip-width));
-    font-size: 1.4rem;
-    line-height: 2.2rem;
   }
 }
