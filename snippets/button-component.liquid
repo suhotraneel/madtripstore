@@ -1,8 +1,5 @@
 {%- liquid
-  assign button_variant = variant | default: 'blue'
-  if button_variant == 'primary'
-    assign button_variant = 'blue'
-  endif
+  assign button_variant = variant | default: 'primary'
   assign button_size = size | default: 'large'
   assign button_mobile_size = mobile_size | default: button_size
   assign button_label = label | strip
@@ -142,17 +139,12 @@
 
 
 
-  .button-component--blue,
-  .button-component--yellow {
+  .button-component--primary {
     color: #111111;
   }
 
-  .button-component--blue .button-component__body {
+  .button-component--primary .button-component__body {
     background: #00adee;
-  }
-
-  .button-component--yellow .button-component__body {
-    background: #ffde17;
   }
 
   .button-component:disabled,
