@@ -1549,8 +1549,8 @@ a.product__text {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--pdp-arrow-size);
-    height: var(--pdp-arrow-size);
+    width: calc(var(--pdp-arrow-size) * 1.5);
+    height: calc(var(--pdp-arrow-size) * 1.5);
     padding: 0;
     border: none;
     background: transparent;
