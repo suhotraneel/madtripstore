@@ -26,8 +26,8 @@
     transform-origin: center;
     transition: transform 0.2s ease;
     will-change: transform;
-    --button-cap-width: 3.022rem;
-    --button-mask-overlap: 0.8rem;
+    --button-cap-width: 2.928rem;
+    --button-mask-overlap: calc(var(--button-cap-width) * 8 / 34);
     --button-left-clip-width: calc(var(--button-cap-width) + var(--button-mask-overlap));
     --button-mask-left-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72' viewBox='0 0 42 72' preserveAspectRatio='none' fill='none'%3E%3Cpath fill='white' d='M41.4998 72.0005H33.4998C0.810944 71.494 -11.419 29.4432 12.5379 7.64305C19.4542 2.30708 26.6792 -0.0384716 33.4998 0.000476808H41.4998V72.0005Z'/%3E%3C/svg%3E");
     --button-mask-right-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72' viewBox='0 0 42 72' preserveAspectRatio='none' fill='none'%3E%3Cpath fill='white' d='M8 0.000476808C14.8206 -0.0384716 22.0456 2.30708 28.9619 7.64305C52.9188 29.4432 40.6889 71.494 8 72.0005H0V0.000476808H8Z'/%3E%3C/svg%3E");
@@ -118,7 +118,7 @@
   }
 
   .button-component--medium {
-    --button-cap-width: 2.737rem;
+    --button-cap-width: 2.550rem;
   }
 
   .button-component--medium .button-component__body {
@@ -128,7 +128,7 @@
   }
 
   .button-component--small {
-    --button-cap-width: 2.455rem;
+    --button-cap-width: 2.172rem;
   }
 
   .button-component--small .button-component__body {
@@ -188,9 +188,9 @@
       linear-gradient(#fff 0 0);
     -webkit-mask-repeat: no-repeat, no-repeat, no-repeat;
     -webkit-mask-size:
-      var(--button-left-clip-width) 100%,
-      var(--button-left-clip-width) 100%,
-      calc(100% - (var(--button-left-clip-width) * 2) + (var(--button-mask-overlap) * 2)) 100%;
+      calc(var(--button-left-clip-width) - 1.167px) 100%,
+      calc(var(--button-left-clip-width) - 1.167px) 100%,
+      calc(100% - (var(--button-cap-width) * 2) + 2px) 100%;
     -webkit-mask-position:
       left center,
       right center,
@@ -201,9 +201,9 @@
       linear-gradient(#fff 0 0);
     mask-repeat: no-repeat, no-repeat, no-repeat;
     mask-size:
-      var(--button-left-clip-width) 100%,
-      var(--button-left-clip-width) 100%,
-      calc(100% - (var(--button-left-clip-width) * 2) + (var(--button-mask-overlap) * 2)) 100%;
+      calc(var(--button-left-clip-width) - 1.167px) 100%,
+      calc(var(--button-left-clip-width) - 1.167px) 100%,
+      calc(100% - (var(--button-cap-width) * 2) + 2px) 100%;
     mask-position:
       left center,
       right center,
@@ -226,7 +226,7 @@
 
   @media screen and (max-width: 767px) {
     .button-component--mobile-large {
-      --button-cap-width: 2.455rem;
+      --button-cap-width: 2.833rem;
     }
 
     .button-component--mobile-large .button-component__body {
@@ -236,7 +236,7 @@
     }
 
     .button-component--mobile-medium {
-      --button-cap-width: 2.455rem;
+      --button-cap-width: 2.456rem;
     }
 
     .button-component--mobile-medium .button-component__body {
@@ -246,7 +246,7 @@
     }
 
     .button-component--mobile-small {
-      --button-cap-width: 2.455rem;
+      --button-cap-width: 2.078rem;
     }
 
     .button-component--mobile-small .button-component__body {
