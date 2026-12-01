@@ -1,0 +1,303 @@
+{%- style -%}
+  #button-test-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+    color: #ffffff;
+    padding: 4rem 2rem;
+  }
+
+  #button-test-{{ section.id }} .bt-container {
+    max-width: 120rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4.8rem;
+  }
+
+  #button-test-{{ section.id }} .bt-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 2rem;
+  }
+
+  #button-test-{{ section.id }} .bt-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 2.8rem;
+    line-height: 1.2;
+  }
+
+  #button-test-{{ section.id }} .bt-breakpoint-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+  }
+
+  #button-test-{{ section.id }} .bt-breakpoint-badge::after {
+    content: 'Active Breakpoint: Desktop (>= 768px)';
+  }
+
+  @media screen and (max-width: 767px) {
+    #button-test-{{ section.id }} .bt-breakpoint-badge::after {
+      content: 'Active Breakpoint: Mobile (<= 767px)';
+    }
+  }
+
+  #button-test-{{ section.id }} .bt-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+  }
+
+  #button-test-{{ section.id }} .bt-group-title {
+    margin: 0;
+    color: #ffde17;
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+
+  #button-test-{{ section.id }} .bt-group-desc {
+    margin: -1.4rem 0 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 1.4rem;
+  }
+
+  #button-test-{{ section.id }} .bt-variant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.4rem;
+  }
+
+  @media screen and (max-width: 989px) {
+    #button-test-{{ section.id }} .bt-variant-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  #button-test-{{ section.id }} .bt-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1.2rem;
+    padding: 2.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  #button-test-{{ section.id }} .bt-card-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  #button-test-{{ section.id }} .bt-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  #button-test-{{ section.id }} .bt-item--full {
+    align-items: stretch;
+  }
+
+  #button-test-{{ section.id }} .bt-meta {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-family: monospace;
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign variants = 'blue,yellow,secondary' | split: ','
+  assign sizes = 'large,medium,small' | split: ','
+-%}
+
+<section id="button-test-{{ section.id }}" class="button-test-section">
+  <div class="bt-container">
+    <div class="bt-header">
+      <h2 class="bt-title">Button Component Test Matrix</h2>
+      <span class="bt-breakpoint-badge" aria-live="polite"></span>
+    </div>
+
+    {%- comment -%} 1. Hugged buttons across all variants and sizes (desktop & mobile matching) {%- endcomment -%}
+    <div class="bt-group">
+      <h3 class="bt-group-title">1. Hugged Buttons — All Variants &amp; All Sizes (Desktop &amp; Mobile)</h3>
+      <p class="bt-group-desc">Each button uses matching <code>size</code> (&ge; 768px) and <code>mobile_size</code> (&le; 767px) with <code>full_width: false</code>.</p>
+      <div class="bt-variant-grid">
+        {%- for v in variants -%}
+          <div class="bt-card">
+            <h4 class="bt-card-title">{{ v }}</h4>
+            {%- for s in sizes -%}
+              {%- capture btn_label -%}{{ v | capitalize }} {{ s | capitalize }}{%- endcapture -%}
+              <div class="bt-item">
+                <span class="bt-meta">variant: {{ v }} | size: {{ s }} | mobile_size: {{ s }} | hugged</span>
+                {% render 'button-component',
+                  url: '#button-test',
+                  label: btn_label,
+                  variant: v,
+                  size: s,
+                  mobile_size: s,
+                  full_width: false
+                %}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- comment -%} 2. Full-width buttons across all variants and sizes (desktop & mobile matching) {%- endcomment -%}
+    <div class="bt-group">
+      <h3 class="bt-group-title">2. Full-Width Buttons — All Variants &amp; All Sizes (Desktop &amp; Mobile)</h3>
+      <p class="bt-group-desc">Each button uses matching <code>size</code> (&ge; 768px) and <code>mobile_size</code> (&le; 767px) with <code>full_width: true</code>.</p>
+      <div class="bt-variant-grid">
+        {%- for v in variants -%}
+          <div class="bt-card">
+            <h4 class="bt-card-title">{{ v }} (Full Width)</h4>
+            {%- for s in sizes -%}
+              {%- capture btn_label -%}{{ v | capitalize }} {{ s | capitalize }} Full{%- endcapture -%}
+              <div class="bt-item bt-item--full">
+                <span class="bt-meta">variant: {{ v }} | size: {{ s }} | mobile_size: {{ s }} | full_width: true</span>
+                {% render 'button-component',
+                  url: '#button-test',
+                  label: btn_label,
+                  variant: v,
+                  size: s,
+                  mobile_size: s,
+                  full_width: true
+                %}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- comment -%} 3. Mobile-size override matrix (desktop large, mobile large/medium/small) {%- endcomment -%}
+    <div class="bt-group">
+      <h3 class="bt-group-title">3. Mobile Size Overrides (&le; 767px) — Hugged &amp; Full Width</h3>
+      <p class="bt-group-desc">Desktop <code>size: large</code> paired with explicit <code>mobile_size</code> (<code>large</code>, <code>medium</code>, <code>small</code>) to verify mobile breakpoint switching at 767px.</p>
+      <div class="bt-variant-grid">
+        {%- for v in variants -%}
+          <div class="bt-card">
+            <h4 class="bt-card-title">{{ v }} (Mobile Overrides)</h4>
+            {%- for ms in sizes -%}
+              {%- capture hugged_label -%}{{ v | capitalize }} Mob {{ ms | capitalize }}{%- endcapture -%}
+              <div class="bt-item">
+                <span class="bt-meta">variant: {{ v }} | size: large | mobile_size: {{ ms }} | hugged</span>
+                {% render 'button-component',
+                  url: '#button-test',
+                  label: hugged_label,
+                  variant: v,
+                  size: 'large',
+                  mobile_size: ms,
+                  full_width: false
+                %}
+              </div>
+            {%- endfor -%}
+            {%- for ms in sizes -%}
+              {%- capture full_label -%}{{ v | capitalize }} Mob {{ ms | capitalize }} Full{%- endcapture -%}
+              <div class="bt-item bt-item--full">
+                <span class="bt-meta">variant: {{ v }} | size: large | mobile_size: {{ ms }} | full_width: true</span>
+                {% render 'button-component',
+                  url: '#button-test',
+                  label: full_label,
+                  variant: v,
+                  size: 'large',
+                  mobile_size: ms,
+                  full_width: true
+                %}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- comment -%} 4. Button tag (<button>) & disabled states across all 3 variants {%- endcomment -%}
+    <div class="bt-group">
+      <h3 class="bt-group-title">4. &lt;button&gt; Element &amp; Disabled States</h3>
+      <p class="bt-group-desc">Verifies <code>is_button: true</code> (active and <code>disabled: true</code>) for hugged and full-width layouts.</p>
+      <div class="bt-variant-grid">
+        {%- for v in variants -%}
+          <div class="bt-card">
+            <h4 class="bt-card-title">{{ v }} (&lt;button&gt;)</h4>
+            <div class="bt-item">
+              <span class="bt-meta">is_button: true | size: medium | hugged</span>
+              {%- capture active_btn_label -%}{{ v | capitalize }} Button{%- endcapture -%}
+              {% render 'button-component',
+                is_button: true,
+                type: 'button',
+                label: active_btn_label,
+                variant: v,
+                size: 'medium',
+                mobile_size: 'medium',
+                full_width: false
+              %}
+            </div>
+            <div class="bt-item">
+              <span class="bt-meta">is_button: true | disabled: true | hugged</span>
+              {%- capture disabled_btn_label -%}{{ v | capitalize }} Disabled{%- endcapture -%}
+              {% render 'button-component',
+                is_button: true,
+                type: 'button',
+                disabled: true,
+                label: disabled_btn_label,
+                variant: v,
+                size: 'medium',
+                mobile_size: 'medium',
+                full_width: false
+              %}
+            </div>
+            <div class="bt-item bt-item--full">
+              <span class="bt-meta">is_button: true | disabled: true | full_width: true</span>
+              {%- capture disabled_full_label -%}{{ v | capitalize }} Disabled Full{%- endcapture -%}
+              {% render 'button-component',
+                is_button: true,
+                type: 'button',
+                disabled: true,
+                label: disabled_full_label,
+                variant: v,
+                size: 'medium',
+                mobile_size: 'medium',
+                full_width: true
+              %}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Button Test",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#111111"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Button Test"
+    }
+  ]
+}
+{% endschema %}
