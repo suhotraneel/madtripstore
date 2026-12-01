@@ -121,163 +121,73 @@
 {%- liquid
   assign variants = 'blue,yellow,secondary' | split: ','
   assign sizes = 'large,medium,small' | split: ','
+  assign states = 'enabled,disabled' | split: ','
+  assign widths = 'hugged,full' | split: ','
 -%}
 
 <section id="button-test-{{ section.id }}" class="button-test-section">
   <div class="bt-container">
     <div class="bt-header">
-      <h2 class="bt-title">Button Component Test Matrix</h2>
+      <h2 class="bt-title">Button Component Test (18 Enabled + 18 Disabled)</h2>
       <span class="bt-breakpoint-badge" aria-live="polite"></span>
     </div>
 
-    {%- comment -%} 1. Hugged buttons across all variants and sizes (desktop & mobile matching) {%- endcomment -%}
-    <div class="bt-group">
-      <h3 class="bt-group-title">1. Hugged Buttons — All Variants &amp; All Sizes (Desktop &amp; Mobile)</h3>
-      <p class="bt-group-desc">Each button uses matching <code>size</code> (&ge; 768px) and <code>mobile_size</code> (&le; 767px) with <code>full_width: false</code>.</p>
-      <div class="bt-variant-grid">
-        {%- for v in variants -%}
-          <div class="bt-card">
-            <h4 class="bt-card-title">{{ v }}</h4>
-            {%- for s in sizes -%}
-              {%- capture btn_label -%}{{ v | capitalize }} {{ s | capitalize }}{%- endcapture -%}
-              <div class="bt-item">
-                <span class="bt-meta">variant: {{ v }} | size: {{ s }} | mobile_size: {{ s }} | hugged</span>
-                {% render 'button-component',
-                  url: '#button-test',
-                  label: btn_label,
-                  variant: v,
-                  size: s,
-                  mobile_size: s,
-                  full_width: false
-                %}
-              </div>
-            {%- endfor -%}
-          </div>
-        {%- endfor -%}
-      </div>
-    </div>
+    {%- for state in states -%}
+      {%- liquid
+        if state == 'disabled'
+          assign is_btn = true
+          assign is_disabled = true
+          assign state_label = 'Disabled'
+        else
+          assign is_btn = false
+          assign is_disabled = false
+          assign state_label = 'Enabled'
+        endif
+      -%}
 
-    {%- comment -%} 2. Full-width buttons across all variants and sizes (desktop & mobile matching) {%- endcomment -%}
-    <div class="bt-group">
-      <h3 class="bt-group-title">2. Full-Width Buttons — All Variants &amp; All Sizes (Desktop &amp; Mobile)</h3>
-      <p class="bt-group-desc">Each button uses matching <code>size</code> (&ge; 768px) and <code>mobile_size</code> (&le; 767px) with <code>full_width: true</code>.</p>
-      <div class="bt-variant-grid">
-        {%- for v in variants -%}
-          <div class="bt-card">
-            <h4 class="bt-card-title">{{ v }} (Full Width)</h4>
-            {%- for s in sizes -%}
-              {%- capture btn_label -%}{{ v | capitalize }} {{ s | capitalize }} Full{%- endcapture -%}
-              <div class="bt-item bt-item--full">
-                <span class="bt-meta">variant: {{ v }} | size: {{ s }} | mobile_size: {{ s }} | full_width: true</span>
-                {% render 'button-component',
-                  url: '#button-test',
-                  label: btn_label,
-                  variant: v,
-                  size: s,
-                  mobile_size: s,
-                  full_width: true
-                %}
-              </div>
-            {%- endfor -%}
-          </div>
-        {%- endfor -%}
-      </div>
-    </div>
+      {%- for w in widths -%}
+        {%- liquid
+          if w == 'full'
+            assign is_full = true
+            assign width_label = 'Full Width'
+          else
+            assign is_full = false
+            assign width_label = 'Hugged'
+          endif
+        -%}
 
-    {%- comment -%} 3. Mobile-size override matrix (desktop large, mobile large/medium/small) {%- endcomment -%}
-    <div class="bt-group">
-      <h3 class="bt-group-title">3. Mobile Size Overrides (&le; 767px) — Hugged &amp; Full Width</h3>
-      <p class="bt-group-desc">Desktop <code>size: large</code> paired with explicit <code>mobile_size</code> (<code>large</code>, <code>medium</code>, <code>small</code>) to verify mobile breakpoint switching at 767px.</p>
-      <div class="bt-variant-grid">
-        {%- for v in variants -%}
-          <div class="bt-card">
-            <h4 class="bt-card-title">{{ v }} (Mobile Overrides)</h4>
-            {%- for ms in sizes -%}
-              {%- capture hugged_label -%}{{ v | capitalize }} Mob {{ ms | capitalize }}{%- endcapture -%}
-              <div class="bt-item">
-                <span class="bt-meta">variant: {{ v }} | size: large | mobile_size: {{ ms }} | hugged</span>
-                {% render 'button-component',
-                  url: '#button-test',
-                  label: hugged_label,
-                  variant: v,
-                  size: 'large',
-                  mobile_size: ms,
-                  full_width: false
-                %}
-              </div>
-            {%- endfor -%}
-            {%- for ms in sizes -%}
-              {%- capture full_label -%}{{ v | capitalize }} Mob {{ ms | capitalize }} Full{%- endcapture -%}
-              <div class="bt-item bt-item--full">
-                <span class="bt-meta">variant: {{ v }} | size: large | mobile_size: {{ ms }} | full_width: true</span>
-                {% render 'button-component',
-                  url: '#button-test',
-                  label: full_label,
-                  variant: v,
-                  size: 'large',
-                  mobile_size: ms,
-                  full_width: true
-                %}
+        <div class="bt-group">
+          <h3 class="bt-group-title">{{ state_label }} — {{ width_label }} (9 Buttons)</h3>
+          <p class="bt-group-desc">
+            Covers all 3 variants &times; 3 sizes. Each button switches automatically between desktop (<code>&ge; 768px</code>) and mobile (<code>&le; 767px</code>) sizes.
+          </p>
+          <div class="bt-variant-grid">
+            {%- for v in variants -%}
+              <div class="bt-card">
+                <h4 class="bt-card-title">{{ v }}</h4>
+                {%- for s in sizes -%}
+                  {%- capture btn_label -%}{{ v | capitalize }} {{ s | capitalize }}{% if is_full %} Full{% endif %}{% if is_disabled %} Disabled{% endif %}{%- endcapture -%}
+                  <div class="bt-item{% if is_full %} bt-item--full{% endif %}">
+                    <span class="bt-meta">{{ v }} | {{ s }} | {{ w }} | {{ state }}</span>
+                    {% render 'button-component',
+                      is_button: is_btn,
+                      type: 'button',
+                      disabled: is_disabled,
+                      url: '#button-test',
+                      label: btn_label,
+                      variant: v,
+                      size: s,
+                      mobile_size: s,
+                      full_width: is_full
+                    %}
+                  </div>
+                {%- endfor -%}
               </div>
             {%- endfor -%}
           </div>
-        {%- endfor -%}
-      </div>
-    </div>
-
-    {%- comment -%} 4. Button tag (<button>) & disabled states across all 3 variants {%- endcomment -%}
-    <div class="bt-group">
-      <h3 class="bt-group-title">4. &lt;button&gt; Element &amp; Disabled States</h3>
-      <p class="bt-group-desc">Verifies <code>is_button: true</code> (active and <code>disabled: true</code>) for hugged and full-width layouts.</p>
-      <div class="bt-variant-grid">
-        {%- for v in variants -%}
-          <div class="bt-card">
-            <h4 class="bt-card-title">{{ v }} (&lt;button&gt;)</h4>
-            <div class="bt-item">
-              <span class="bt-meta">is_button: true | size: medium | hugged</span>
-              {%- capture active_btn_label -%}{{ v | capitalize }} Button{%- endcapture -%}
-              {% render 'button-component',
-                is_button: true,
-                type: 'button',
-                label: active_btn_label,
-                variant: v,
-                size: 'medium',
-                mobile_size: 'medium',
-                full_width: false
-              %}
-            </div>
-            <div class="bt-item">
-              <span class="bt-meta">is_button: true | disabled: true | hugged</span>
-              {%- capture disabled_btn_label -%}{{ v | capitalize }} Disabled{%- endcapture -%}
-              {% render 'button-component',
-                is_button: true,
-                type: 'button',
-                disabled: true,
-                label: disabled_btn_label,
-                variant: v,
-                size: 'medium',
-                mobile_size: 'medium',
-                full_width: false
-              %}
-            </div>
-            <div class="bt-item bt-item--full">
-              <span class="bt-meta">is_button: true | disabled: true | full_width: true</span>
-              {%- capture disabled_full_label -%}{{ v | capitalize }} Disabled Full{%- endcapture -%}
-              {% render 'button-component',
-                is_button: true,
-                type: 'button',
-                disabled: true,
-                label: disabled_full_label,
-                variant: v,
-                size: 'medium',
-                mobile_size: 'medium',
-                full_width: true
-              %}
-            </div>
-          </div>
-        {%- endfor -%}
-      </div>
-    </div>
+        </div>
+      {%- endfor -%}
+    {%- endfor -%}
   </div>
 </section>
 
