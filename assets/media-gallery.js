@@ -10,6 +10,7 @@ if (!customElements.get('media-gallery')) {
           thumbnails: this.querySelector('[id^="GalleryThumbnails"]'),
         };
         this.mql = window.matchMedia('(min-width: 750px)');
+        this.bindMainArrows();
         if (!this.elements.thumbnails) return;
 
         this.elements.viewer.addEventListener('slideChanged', debounce(this.onSlideChanged.bind(this), 500));
@@ -19,6 +20,32 @@ if (!customElements.get('media-gallery')) {
             .addEventListener('click', this.setActiveMedia.bind(this, mediaToSwitch.dataset.target, false));
         });
         if (this.dataset.desktopLayout.includes('thumbnail') && this.mql.matches) this.removeListSemantic();
+      }
+
+      bindMainArrows() {
+        if (!this.elements.viewer) return;
+        this.elements.viewer.querySelectorAll('[data-pdp-arrow]').forEach((button) => {
+          button.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            this.navigateMedia(button.dataset.pdpArrow);
+          });
+        });
+      }
+
+      navigateMedia(direction) {
+        const mediaItems = Array.from(this.elements.viewer.querySelectorAll('li[data-media-id]'));
+        if (mediaItems.length < 2) return;
+
+        const activeIndex = mediaItems.findIndex((item) => item.classList.contains('is-active'));
+        const currentIndex = activeIndex === -1 ? 0 : activeIndex;
+        const step = direction === 'prev' ? -1 : 1;
+        const targetIndex = (currentIndex + step + mediaItems.length) % mediaItems.length;
+        const targetMedia = mediaItems[targetIndex];
+
+        if (targetMedia) {
+          this.setActiveMedia(targetMedia.dataset.mediaId, false);
+        }
       }
 
       onSlideChanged(event) {
@@ -67,7 +94,9 @@ if (!customElements.get('media-gallery')) {
         if (!this.elements.thumbnails) return;
         const activeThumbnail = this.elements.thumbnails.querySelector(`[data-target="${mediaId}"]`);
         this.setActiveThumbnail(activeThumbnail);
-        this.announceLiveRegion(activeMedia, activeThumbnail.dataset.mediaPosition);
+        if (activeThumbnail) {
+          this.announceLiveRegion(activeMedia, activeThumbnail.dataset.mediaPosition);
+        }
       }
 
       setActiveThumbnail(thumbnail) {

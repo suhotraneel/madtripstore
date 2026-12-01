@@ -149,6 +149,34 @@
         {% render 'icon-caret' %}
       </button>
     </div>
+    {%- if media_count > 1 and single_media_visible != true and section.settings.gallery_layout contains 'thumbnail' -%}
+      <button
+        type="button"
+        class="pdp-main-arrow pdp-main-arrow--prev quick-add-hidden"
+        aria-label="{{ 'general.slider.previous_slide' | t }}"
+        aria-controls="GalleryViewer-{{ section.id }}"
+        data-pdp-arrow="prev"
+      >
+        {%- if section.settings.thumbnail_left_arrow_svg != blank -%}
+          {{ section.settings.thumbnail_left_arrow_svg }}
+        {%- else -%}
+          {% render 'icon-caret' %}
+        {%- endif -%}
+      </button>
+      <button
+        type="button"
+        class="pdp-main-arrow pdp-main-arrow--next quick-add-hidden"
+        aria-label="{{ 'general.slider.next_slide' | t }}"
+        aria-controls="GalleryViewer-{{ section.id }}"
+        data-pdp-arrow="next"
+      >
+        {%- if section.settings.thumbnail_right_arrow_svg != blank -%}
+          {{ section.settings.thumbnail_right_arrow_svg }}
+        {%- else -%}
+          {% render 'icon-caret' %}
+        {%- endif -%}
+      </button>
+    {%- endif -%}
   </slider-component>
   {%- if first_3d_model -%}
     <button
