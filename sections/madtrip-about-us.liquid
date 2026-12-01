@@ -274,10 +274,12 @@
       canvas.style.transform="scale("+mScale+")";
       return;
     }
-    var contentWidth=Math.max(vw-100,0);
+    var cappedVw=Math.min(vw,1400);
+    var contentWidth=Math.max(cappedVw-100,0);
     var scale=contentWidth/1152;
+    var leftOffset=Math.max((vw-contentWidth)/2,50);
     root.style.height=(32+2945*scale)+"px";
-    canvas.style.left="50px";
+    canvas.style.left=leftOffset+"px";
     canvas.style.top="32px";
     canvas.style.transform="scale("+scale+")";
   }
