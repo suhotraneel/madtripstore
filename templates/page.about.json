@@ -35,19 +35,11 @@
         "container_1_image_2": "shopify://shop_images/showcase-c.webp",
         "container_1_image_3": "shopify://shop_images/showcase-f.webp"
       }
-    },
-    "button_test_EUTHA4": {
-      "type": "button-test",
-      "name": "Button Test",
-      "settings": {
-        "background_color": "#111111"
-      }
     }
   },
   "order": [
     "main",
     "breadcrumbs_NeKLVw",
-    "madtrip_about_us_VJj3Wb",
-    "button_test_EUTHA4"
+    "madtrip_about_us_VJj3Wb"
   ]
 }
