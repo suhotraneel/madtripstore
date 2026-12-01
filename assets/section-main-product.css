@@ -1557,7 +1557,7 @@ a.product__text {
     color: #ffde17;
     cursor: pointer;
     opacity: 1;
-    filter: drop-shadow(0 0px 4px rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(0 0px 4px rgba(0, 0, 0, .8));
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
