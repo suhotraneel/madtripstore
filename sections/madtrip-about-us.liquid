@@ -46,8 +46,8 @@
 #mt-about-{{ sid }} .mt-masked-4{aspect-ratio:382.443/525.253}
 #mt-about-{{ sid }} .mt-masked-5{aspect-ratio:364.072/499.993}
 #mt-about-{{ sid }} .mt-rot-btn{position:absolute;inset:0;cursor:pointer;overflow:hidden;width:100%;height:100%;display:block}
-#mt-about-{{ sid }} .mt-rot-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;pointer-events:none;display:block;transform-origin:center center;animation:mt-image-zoom-{{ sid }} 3000ms linear forwards}
-#mt-about-{{ sid }} .image-swap{animation:mt-image-fade-{{ sid }} 400ms ease-out both,mt-image-zoom-{{ sid }} 3000ms linear forwards}
+#mt-about-{{ sid }} .mt-rot-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;pointer-events:none;display:block;transform-origin:center center;animation:mt-image-zoom-{{ sid }} 2000ms linear forwards}
+#mt-about-{{ sid }} .image-swap{animation:mt-image-fade-{{ sid }} 400ms ease-out both,mt-image-zoom-{{ sid }} 2000ms linear forwards}
 @keyframes mt-image-fade-{{ sid }}{from{opacity:0}to{opacity:1}}
 @keyframes mt-image-zoom-{{ sid }}{from{transform:scale(1)}to{transform:scale(1.1)}}
 @media (prefers-reduced-motion:reduce){#mt-about-{{ sid }} .mt-rot-img,#mt-about-{{ sid }} .image-swap{animation:none}}
@@ -305,7 +305,7 @@
     images.forEach(function(item,idx){if(idx>0&&item&&item.src){var pre=new Image();pre.src=item.src;}});
     function scheduleNext(){
       if(timerId!==null)window.clearTimeout(timerId);
-      if(images.length>1){timerId=window.setTimeout(showNext,3000);}
+      if(images.length>1){timerId=window.setTimeout(showNext,2000);}
     }
     function showNext(){
       if(images.length<2)return;
