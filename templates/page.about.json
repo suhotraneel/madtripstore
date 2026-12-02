@@ -85,87 +85,129 @@
         },
         "container_3_image_UgaQXp": {
           "type": "container_3_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/3A.webp"
+          }
         },
         "container_3_image_ihiW6D": {
           "type": "container_3_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/3B.webp"
+          }
         },
         "container_3_image_MfDxLF": {
           "type": "container_3_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/3C.webp"
+          }
         },
         "container_3_image_drgKVV": {
           "type": "container_3_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/3D.webp"
+          }
         },
         "container_3_image_AcNyRQ": {
           "type": "container_3_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/3E.webp"
+          }
         },
         "container_3_image_3Mfz8b": {
           "type": "container_3_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/3F.webp"
+          }
         },
         "container_3_image_NQxamz": {
           "type": "container_3_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/3G.webp"
+          }
         },
         "container_4_image_ckzNix": {
           "type": "container_4_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/4A.webp"
+          }
         },
         "container_4_image_JdtxzW": {
           "type": "container_4_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/4B.webp"
+          }
         },
         "container_4_image_3etVNw": {
           "type": "container_4_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/4C.webp"
+          }
         },
         "container_4_image_tM3yTw": {
           "type": "container_4_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/4D.webp"
+          }
         },
         "container_4_image_qe3AfB": {
           "type": "container_4_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/4E.webp"
+          }
         },
         "container_4_image_r78p6h": {
           "type": "container_4_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/4F.webp"
+          }
         },
         "container_4_image_EFN3UN": {
           "type": "container_4_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/4G.webp"
+          }
         },
         "container_4_image_FNmTTh": {
           "type": "container_4_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/4H.webp"
+          }
         },
         "container_5_image_wU7Hf9": {
           "type": "container_5_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/5A.webp"
+          }
         },
         "container_5_image_zMdHbi": {
           "type": "container_5_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/5B.webp"
+          }
         },
         "container_5_image_9J3Ytc": {
           "type": "container_5_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/5C.webp"
+          }
         },
         "container_5_image_N7zGJc": {
           "type": "container_5_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/5D.webp"
+          }
         },
         "container_5_image_xYC4Q3": {
           "type": "container_5_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/5E.webp"
+          }
         },
         "container_5_image_een3aH": {
           "type": "container_5_image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/5F.webp"
+          }
         }
       },
       "block_order": [
