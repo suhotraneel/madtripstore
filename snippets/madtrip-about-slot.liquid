@@ -1,0 +1,9 @@
+{%- comment -%}
+  Renders the rotating image button for one of the 5 fixed About Us containers
+  using variable-count section blocks of type `container_<N>_image`.
+{%- endcomment -%}
+{%- assign target_type = 'container_' | append: container | append: '_image' -%}
+{%- assign slot_index = container | minus: 1 -%}
+{%- assign first_img = blank -%}
+{%- capture images_json -%}[{%- assign sep = false -%}{%- for block in blocks -%}{%- if block.type == target_type and block.settings.image != blank -%}{%- if sep -%},{%- endif -%}{"src":{{ block.settings.image | image_url: width: 1400 | json }},"alt":{{ block.settings.image.alt | default: '' | json }}}{%- assign sep = true -%}{%- if first_img == blank -%}{%- assign first_img = block.settings.image -%}{%- endif -%}{%- endif -%}{%- endfor -%}]{%- endcapture -%}
+<button aria-label="Show next image in photo {{ container }}" class="mt-rot-btn" type="button" data-mt-slot="{{ slot_index }}" data-images="{{ images_json | escape }}">{%- if first_img != blank -%}<img alt="{{ first_img.alt | default: '' | escape }}" class="mt-rot-img" src="{{ first_img | image_url: width: 1400 }}">{%- endif -%}</button>
